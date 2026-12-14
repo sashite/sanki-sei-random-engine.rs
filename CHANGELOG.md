@@ -4,9 +4,9 @@ All notable changes to this crate are documented in this file. The format is
 based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
 crate adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.2.0] — 2026-12-14
 
-To be released as **0.2.0**: the engine plays **`sashite.sanki.kernel/2`**.
+The engine plays **`sashite.sanki.kernel/2`**.
 
 ### Changed
 
@@ -16,9 +16,14 @@ To be released as **0.2.0**: the engine plays **`sashite.sanki.kernel/2`**.
   legal moves, terminal positions, and the canonical PMN of every move, the
   drop of a Prisoner (`F'*e7`) among them. Nothing of the engine's own
   changes: it reads no rule of an army.
-- `sashite-sanki-engine` `^0.13` (was `^0.12`), by version and by path
-  (`../sashite-sanki-engine.rs`) while that engine is unreleased; the version
-  is one the published engine of `kernel/1` does not satisfy.
+- `sashite-sanki-engine` `^0.13` (was `^0.12`): a version the published
+  engine of `kernel/1` does not satisfy.
+- `Cargo.lock`: the engine from the registry (0.13.0); `serde_json` 1.0.151
+  → 1.0.157 and `serde`, `serde_core`, `serde_derive` 1.0.229 → 1.0.230.
+  `cargo deny check`, which this repository's CI runs, refused the former
+  for three RustSec advisories (RUSTSEC-2026-0649, -0650 and -0659) — this
+  engine reads its requests with `serde_json` — and reported the latter as
+  yanked.
 - The README's session and one test line are replayed on the armies of
   `kernel/2` (the chess–ōgi initial position; a reply that ignores a check).
 - `RULES`, the identifier announced, is the rules crate's own statement
