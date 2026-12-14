@@ -4,6 +4,33 @@ All notable changes to this crate are documented in this file. The format is
 based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
 crate adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+To be released as **0.2.0**: the engine plays **`sashite.sanki.kernel/2`**.
+
+### Changed
+
+- **The rules identifier is `sashite.sanki.kernel/2`** (`hello`'s `rules`,
+  and the only value `search` accepts): the ōgi, the xiongqi and the pairing
+  ōgi–xiongqi of that kernel, as `sashite-sanki-engine` 0.13 plays them —
+  legal moves, terminal positions, and the canonical PMN of every move, the
+  drop of a Prisoner (`F'*e7`) among them. Nothing of the engine's own
+  changes: it reads no rule of an army.
+- `sashite-sanki-engine` `^0.13` (was `^0.12`), by version and by path
+  (`../sashite-sanki-engine.rs`) while that engine is unreleased; the version
+  is one the published engine of `kernel/1` does not satisfy.
+- The README's session and one test line are replayed on the armies of
+  `kernel/2` (the chess–ōgi initial position; a reply that ignores a check).
+- `RULES`, the identifier announced, is the rules crate's own statement
+  (`sashite_sanki_engine::rules::KERNEL_ID`) rather than a literal of this
+  crate: the engine cannot announce a kernel its rules crate does not play.
+  The tests keep the literal.
+- **`invalid` or `illegal`** — with `sashite-sanki-engine` 0.13 the line is
+  PMN's grammar: the in-place mutation `e1=G`, a PMN form no Sanki move
+  takes, is `illegal` (it was `invalid`); a capture suffix on a move to an
+  empty square or on a drop, which PMN does not read, is `invalid` (it was
+  `illegal`). A test sends both kinds.
+
 ## [0.1.0] — 2026-09-28
 
 The first SEI engine: a complete implementation of the engine side of

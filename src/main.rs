@@ -1,6 +1,6 @@
 //! `sanki-sei-random-engine` — a complete engine for the Sashité Engine
 //! Interface (SEI 1.0.0, <https://sashite.dev/specs/sei/1.0.0/>) that plays
-//! Sanki (`sashite.sanki.kernel/1`) by picking a legal move at random.
+//! Sanki (`sashite.sanki.kernel/2`) by picking a legal move at random.
 //!
 //! It exists to be forked: everything an SEI engine must do — the JSON Lines
 //! transport, the envelope, `hello`, `ping`, `configure`, `search`, `cancel`,

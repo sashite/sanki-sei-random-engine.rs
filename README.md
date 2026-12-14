@@ -8,7 +8,7 @@ It is the engine to **fork**. Everything an SEI engine must do is here and
 tested: the JSON Lines transport, the envelope and its fatal errors, `hello`,
 `ping`, `configure`, `search`, `cancel`, the three error classes with their
 JSON Pointers and their order, the canonical FEEN and PMN of *SEI Rules
-Document — Sanki* (`sashite.sanki.kernel/1`), the endings that depend on
+Document — Sanki* (`sashite.sanki.kernel/2`), the endings that depend on
 history (repetition, the move limit, the move cap), the `roots` feature, a
 seeded generator for reproducible games. The one thing it does badly is
 choose the move — and that is one function.
@@ -38,14 +38,14 @@ Then type, one request per line (the engine answers one event per line):
 ```
 {"id":1,"op":"hello","versions":[1]}
 {"id":2,"op":"configure","options":{"seed":7}}
-{"id":3,"op":"search","rules":"sashite.sanki.kernel/1","position":"-rnbik^bn-r/+f+f+f+f+f+f+f+f/8/8/8/8/+P+P+P+P+P+P+P+P/-RNBQK^BN-R / W/j","moves":["e2-e4"],"clock":{"own":{"deadline":5000,"remaining":60000},"overhead":300}}
+{"id":3,"op":"search","rules":"sashite.sanki.kernel/2","position":"lns+gk^snl/1r4b1/ffffffff/8/8/8/+P+P+P+P+P+P+P+P/-RNBQK^BN-R / W/j","moves":["e2-e4"],"clock":{"own":{"deadline":5000,"remaining":60000},"overhead":300}}
 ```
 
 ```
-{"engine":{"name":"sanki-sei-random-engine",…},"ev":"done","re":1,"rules":{"sashite.sanki.kernel/1":{}},"version":1,…}
+{"engine":{"name":"sanki-sei-random-engine",…},"ev":"done","re":1,"rules":{"sashite.sanki.kernel/2":{}},"version":1,…}
 {"ev":"done","re":2}
-{"depth":1,"ev":"info","nodes":1,"re":3,"variations":[{"pv":["g7-g5"],"score":{"cp":0}}]}
-{"best":"g7-g5","ev":"done","re":3,"variations":[{"pv":["g7-g5"],"score":{"cp":0}}]}
+{"depth":1,"ev":"info","nodes":1,"re":3,"variations":[{"pv":["b7-a7"],"score":{"cp":0}}]}
+{"best":"b7-a7","ev":"done","re":3,"variations":[{"pv":["b7-a7"],"score":{"cp":0}}]}
 ```
 
 Close the input (Ctrl-D) and the engine exits with code 0.
@@ -107,9 +107,9 @@ process would.
 | The host sent | The engine answers |
 |---|---|
 | a bad envelope: an `id` that does not increase, a duplicate key, a fraction, a request before `hello`, a second `hello` | `{"ev":"error","code":"invalid"}` without `re`, then exit code 1 |
-| an unknown field, a value out of domain, a drop without its piece (`*e4`) | `invalid`, with the field's JSON Pointer |
-| rules other than `sashite.sanki.kernel/1`, a style outside Sanki | `unsupported` |
-| an illegal move, a move spelled in a non-canonical way (`e1-g1` for a castling), a move after the end of the game | `illegal`, with the pointer of the move |
+| an unknown field, a value out of domain, a move PMN does not read (`e2e4`, `a1-a4/R`), a drop without its piece (`*e4`) | `invalid`, with the field's JSON Pointer |
+| rules other than `sashite.sanki.kernel/2`, a style outside Sanki | `unsupported` |
+| an illegal move, a move spelled in a non-canonical way (`e1-g1` for a castling), a PMN form no Sanki move takes (`...`, `e1=G`), a move after the end of the game | `illegal`, with the pointer of the move |
 | a non-canonical FEEN, a board that is not 8×8 | `illegal`, with `/position` |
 
 When a request has several defects, one is reported, in SEI's order:
